@@ -53,21 +53,28 @@
 > Please see the OpenID Specification for more information:
 > https://openid.net/specs/openid-connect-core-1_0.html
 
-9. Click Save.
+9. The following 3 options need to be enabled to work with AWS Cognito:
+   - Send access token in header
+   - Use PKCE enhanced Authorization Code Flow
+   - Include client secret in the PKCE enhanced authorization code flow
 
-10. Click on "Configure login" next to the saved OpenID Connect login configuration and scroll to the bottom of the page.
+   ![Alt text](Images/AWS%20Cognito-Images/Image-options.png)
+
+10. Click Save.
+
+11. Click on "Configure login" next to the saved OpenID Connect login configuration and scroll to the bottom of the page.
     - Copy the ArcGIS Login and Logout redirect URLs.
 
-11. Switch back to AWS Management console for Cognito.
+12. Switch back to AWS Management console for Cognito.
 
-12. Navigate to Applications > App clients and click on your app client name.
+13. Navigate to Applications > App clients and click on your app client name.
     - Click Login pages > Managed login pages configuration > Edit
     - Under "Allowed callback URLs", add the ArcGIS login redirect url
     - Under "Allowed sign-out URLs", add the ArcGIS logout redirect url
     - Under "OpenID Connect scopes", enable Email, OpenID and Profile.
     - Click Save changes.
 
-13. In a new browser window open the ArcGIS home page, and choose the Open ID Connect login button you configured.
+14. In a new browser window open the ArcGIS home page, and choose the Open ID Connect login button you configured.
 > [!NOTE]  
 > While testing this workflow, it was noted that the user session in both ArcGIS and AWS Cognito are cleared. However, AWS Cognito
 > does not prompt the user to confirm the logout and attempts to redirect to a login page. This fails with
